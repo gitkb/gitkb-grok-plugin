@@ -1,19 +1,19 @@
 # GitKB for Grok Build
 
-Ask Grok who calls a function, what a change will break, or what the project decided last month, and get an answer from the code and the project's own records.
+GitKB is the knowledge layer for your agents. It keeps a project's tasks, specs and decisions as versioned Markdown documents beside the code, so Grok starts each session knowing what earlier sessions, and your other agents, already worked out.
 
-GitKB is a local CLI. This plugin connects it to Grok Build:
+It is a companion to Git, built for knowledge instead of code: documents have history, diffs and three-way merges, they link to each other and to commits, and they stay on your machine unless you choose to sync them.
 
 | Component | What it does |
 |---|---|
-| MCP server `gitkb-code` | Answers code questions from an AST-backed index: symbols, callers, callees, impact, dead code. Runs `git-kb-code mcp`. |
-| Skill `gitkb` | Tells Grok when to use GitKB, when to use text search, how to read the project's knowledge base, and what to do when GitKB is not installed. |
+| MCP server `gitkb` | The knowledge base: read the board, search, create and update tasks and specs, commit. Runs `git-kb mcp`. |
+| Skill `gitkb-knowledge` | The working habit: read what the project knows before starting, write the task before the code, record decisions as you go, commit before stopping. |
 
 There are no hooks, commands or scripts.
 
 ## Install
 
-Install the GitKB CLI first:
+Install the GitKB CLI:
 
 ```bash
 brew install gitkb/tap/gitkb
@@ -21,51 +21,51 @@ brew install gitkb/tap/gitkb
 
 Other platforms and release archives: https://gitkb.com/docs/getting-started/quick-start/
 
-Then add the plugin:
+Add the plugin:
 
 ```bash
 grok plugin install gitkb/gitkb-grok-plugin
 ```
 
-## Try it
-
-Open any Git repository in Grok Build and ask:
-
-- "What calls `authenticate`?"
-- "What breaks if I change `src/auth.rs`?"
-- "Find dead code in this project."
-
-Code intelligence needs no setup. The first question builds the index.
-
-To keep tasks, specs and decisions with the repository, run this once in the project:
+Give the project a knowledge base, once per repository:
 
 ```bash
 git-kb init
-git-kb init grok
 ```
 
-`git-kb init grok` registers the knowledge-base MCP server (`git-kb mcp`) in that project's `.grok/config.toml`. The plugin does not ship that server, because it only starts inside an initialised project.
+That writes a `.kb/` directory in the repository. It needs no account and contacts nothing. Start a new Grok session afterwards.
+
+## Try it
+
+- "Write a task for adding rate limiting to the API, with acceptance criteria."
+- "What is on the board?"
+- "Pick up the active task and tell me what is left."
+- "Record why we chose Postgres over SQLite as a decision."
+
+Close the session, open a new one, and ask what is in flight. The answer comes from the documents, not from a transcript.
 
 ## What it touches
 
-- **Runs:** `git-kb-code mcp` from your `PATH`, and the `git-kb` commands the skill names. The plugin ships no executable of its own and downloads nothing.
-- **Reads:** source files in the repository you open, to build the code index.
-- **Writes:** the index and knowledge-base documents under the repository's `.kb/` directory.
-- **Network:** none for code intelligence. The knowledge base talks to a remote only if the project configured one with `git-kb remote add`, and only when you run a sync command. The plugin itself calls no endpoint.
-- **Credentials:** none. A project that syncs its knowledge base uses the token that project configured for `git-kb`; the plugin never reads it.
+- **Runs:** `git-kb mcp` from your `PATH`, and the `git-kb` commands the skill names. The plugin ships no executable and downloads nothing.
+- **Reads and writes:** the knowledge-base documents under the repository's `.kb/` directory. Nothing outside the repository.
+- **Network:** none by default. If you add a remote with `git-kb remote add`, the sync commands talk to that remote. The skill tells Grok not to sync unless you ask.
+- **Credentials:** none to install or use. A project that syncs uses the token you configured for `git-kb`; the plugin never reads it.
 - **Telemetry:** none from the plugin.
 
 ## When something is missing
 
-- No `git-kb` on `PATH`: the MCP server does not start. The skill tells Grok to say so and to use text search.
-- `git-kb` without the `git-kb-code` extension: the same. The knowledge-base commands still work.
-- No knowledge base in the project: code intelligence still works. Knowledge-base commands answer `No gitkb knowledge base found`, and the skill tells Grok to offer `git-kb init` only if you want one.
+- **No `git-kb` on `PATH`:** the MCP server does not start. The skill tells Grok to say so and point you at the install guide.
+- **No knowledge base in the repository:** `git-kb mcp` exits with `No gitkb knowledge base found`, so the server shows as failed there. The skill tells Grok to offer `git-kb init` and to run it only if you agree.
+
+## One project, several agents
+
+`git-kb init grok` writes the same MCP server and GitKB's full skill set into the repository itself, under `.grok/`. Use it instead of this plugin when you want every teammate's Grok to get GitKB from the repository. `git-kb init claude`, `git-kb init codex` and the others do the same for their agents, all on one knowledge base.
 
 ## Documentation
 
 - [Quick start](https://gitkb.com/docs/getting-started/quick-start/)
-- [Code intelligence](https://gitkb.com/docs/core-concepts/code-intelligence/)
 - [MCP setup](https://gitkb.com/docs/getting-started/mcp-setup/)
+- [All documentation](https://gitkb.com/docs)
 
 ## License
 

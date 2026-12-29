@@ -1,7 +1,7 @@
 {
   "name": "gitkb",
-  "version": "0.1.0",
-  "description": "GitKB for Grok Build: AST-backed code intelligence (callers, callees, impact, dead code) and a versioned knowledge base of tasks, specs and decisions, served by the local git-kb CLI.",
+  "version": "0.2.0",
+  "description": "GitKB is the knowledge layer for your agents: tasks, specs and decisions kept as versioned documents beside your code, so Grok starts each session knowing what earlier sessions and other agents already worked out.",
   "author": {
     "name": "GitKB",
     "url": "https://gitkb.com"
@@ -12,8 +12,8 @@
   "keywords": [
     "gitkb",
     "git-kb",
-    "gitkb code intelligence",
-    "gitkb knowledge base"
+    "gitkb knowledge base",
+    "gitkb tasks"
   ],
   "logo": "assets/logo.svg"
 }
