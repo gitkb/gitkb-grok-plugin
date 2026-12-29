@@ -1,0 +1,19 @@
+{
+  "name": "gitkb",
+  "version": "0.1.0",
+  "description": "GitKB for Grok Build: AST-backed code intelligence (callers, callees, impact, dead code) and a versioned knowledge base of tasks, specs and decisions, served by the local git-kb CLI.",
+  "author": {
+    "name": "GitKB",
+    "url": "https://gitkb.com"
+  },
+  "homepage": "https://gitkb.com/docs",
+  "repository": "https://github.com/gitkb/gitkb-grok-plugin",
+  "license": "MIT",
+  "keywords": [
+    "gitkb",
+    "git-kb",
+    "gitkb code intelligence",
+    "gitkb knowledge base"
+  ],
+  "logo": "assets/logo.svg"
+}

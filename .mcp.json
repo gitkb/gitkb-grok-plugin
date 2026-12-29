@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "gitkb-code": {
+      "command": "git-kb-code",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}
